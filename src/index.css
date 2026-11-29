@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #05070b;
+  --bg-onyx: #090d16;
+  --bg-velvet: #0f1523;
+  --neon-ice: #bae6fd;
+  --neon-cyan: #00e5ff;
+  --neon-azure: #38bdf8;
+  --neon-cobalt: #2563eb;
+  --ivory-pearl: #f1f5f9;
+  --ivory-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--ivory-pearl);
+  font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.font-serif-luxury {
+  font-family: 'Cormorant Garamond', 'Cairo', Georgia, serif;
+}
+
+.font-sans-clean {
+  font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+}
+
+/* Subtle luxury noise texture */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Smoked obsidian glass with hairline neon-blue border */
+.luxury-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(13, 19, 33, 0.78) 0%,
+    rgba(6, 9, 16, 0.9) 100%
+  );
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow:
+    0 24px 60px -15px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 0 rgba(186, 230, 253, 0.14);
+}
+
+.luxury-glass-elevated {
+  background: linear-gradient(
+    160deg,
+    rgba(16, 24, 42, 0.86) 0%,
+    rgba(7, 10, 18, 0.95) 100%
+  );
+  backdrop-filter: blur(32px) saturate(155%);
+  -webkit-backdrop-filter: blur(32px) saturate(155%);
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  box-shadow:
+    0 35px 90px -20px rgba(0, 0, 0, 0.92),
+    0 0 55px -20px rgba(0, 229, 255, 0.24),
+    inset 0 1px 0 0 rgba(224, 247, 255, 0.18);
+}
+
+/* Electric Neon Blue gradient text */
+.text-neon-gradient {
+  background: linear-gradient(
+    120deg,
+    #e0f7ff 0%,
+    #38bdf8 30%,
+    #00e5ff 60%,
+    #60a5fa 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: neonShimmer 6s ease-in-out infinite;
+}
+
+@keyframes neonShimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Electric Neon Blue primary CTA */
+.btn-neon-luxury {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #7dd3fc 0%, #00e5ff 45%, #0284c7 100%);
+  color: #030712;
+  box-shadow:
+    0 12px 34px -8px rgba(0, 229, 255, 0.52),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.3s ease;
+}
+
+.btn-neon-luxury::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 80%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-neon-luxury:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.012);
+  box-shadow:
+    0 18px 44px -8px rgba(0, 229, 255, 0.75),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.btn-neon-luxury:hover:not(:disabled)::after {
+  transform: translateX(130%);
+}
+
+.btn-neon-luxury:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Smooth 3D Stage & Tilt Utilities */
+.perspective-stage {
+  perspective: 1600px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.smooth-3d-card {
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s ease;
+  will-change: transform;
+}
+
+.depth-layer-1 {
+  transform: translateZ(18px);
+}
+
+.depth-layer-2 {
+  transform: translateZ(36px);
+}
+
+.depth-layer-3 {
+  transform: translateZ(56px);
+}
+
+/* Floating idle 3D orbit */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotateX(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 8px) rotateX(1.5deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+/* Scanning neon laser during AI synthesis */
+@keyframes scanBeam {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+}
+
+.animate-scan-beam {
+  animation: scanBeam 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes pearHop {
+  0%, 100% {
+    transform: translateY(0) scaleX(1.12) scaleY(0.86) rotate(0deg);
+  }
+  15% {
+    transform: translateY(-4px) scaleX(0.95) scaleY(1.06) rotate(-3deg);
+  }
+  48% {
+    transform: translateY(-34px) scaleX(0.96) scaleY(1.05) rotate(4deg);
+  }
+  82% {
+    transform: translateY(-2px) scaleX(1.04) scaleY(0.94) rotate(-2deg);
+  }
+}
+
+@keyframes pearShadow {
+  0%, 100% {
+    transform: scaleX(1.15) scaleY(1);
+    opacity: 0.75;
+  }
+  48% {
+    transform: scaleX(0.58) scaleY(0.75);
+    opacity: 0.25;
+  }
+}
+
+.animate-pear-hop {
+  animation: pearHop 1.05s cubic-bezier(0.38, 0.04, 0.28, 1) infinite;
+  transform-origin: bottom center;
+}
+
+.animate-pear-shadow {
+  animation: pearShadow 1.05s cubic-bezier(0.38, 0.04, 0.28, 1) infinite;
+}
+
+/* Custom Neon Range Slider */
+input[type='range'].neon-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.09);
+  height: 5px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type='range'].neon-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #bae6fd, #00e5ff);
+  border: 2px solid #05070b;
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.78);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+input[type='range'].neon-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05070b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.55);
+}
